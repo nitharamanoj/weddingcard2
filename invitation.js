@@ -11,7 +11,7 @@ const WEDDING_CONFIG = {
     // Add photo file paths here to show the gallery.
     galleryPhotos: [
         { src: "images/wall.png", preview: "images/wall-preview.webp", alt: "Binju and Betty’s wedding stationery arranged with flowers, rings, and shoes" },
-        { src: "images/bible.png", preview: "images/bible-preview.webp", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
+        { src: "images/bible.png", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
         { src: "images/ivory-lace.png", preview: "images/ivory-lace-preview.webp", alt: "The bride and groom rest their ringed hands on an open Bible, framed by her ivory lace sleeve." },
         { src: "images/im6.jpg", alt: "The couple toast with champagne flutes decorated with white roses." },
         { src: "images/sweet.png", preview: "images/sweet-preview.webp", alt: "Gold-wrapped chocolates on wedding favor cards that read ‘Love is Sweet’, ‘Binju & Betty’ and ‘11 January 2027’." },
@@ -99,6 +99,9 @@ function initGallery() {
 
     gallery.classList.toggle("gallery-section--single", photos.length === 1);
     let activeIdx = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let slideshowTimer;
 
     const slides = photos.map((photo, idx) => {
         const el = document.createElement("button");
@@ -131,6 +134,7 @@ function initGallery() {
                 activeIdx = idx;
                 renderCoverflow();
             }
+            syncTimer();
         });
 
         stage.appendChild(el);
@@ -153,7 +157,8 @@ function initGallery() {
 
             slide.classList.toggle("is-center", offset === 0);
             slide.tabIndex = offset === 0 ? 0 : -1;
-            slide.style.transform = `translateX(${tx}%) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+            slide.style.transform = offset === 0 ? "none" :
+                `translateX(${tx}%) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
             slide.style.opacity = opacity;
             slide.style.zIndex = 100 - absOff;
         });
@@ -161,15 +166,28 @@ function initGallery() {
         counter.textContent = `${activeIdx + 1} / ${total}`;
     }
 
-    prevBtn.addEventListener("click", () => {
-        activeIdx = (activeIdx - 1 + slides.length) % slides.length;
+    function moveBy(step) {
+        activeIdx = (activeIdx + step + slides.length) % slides.length;
         renderCoverflow();
-    });
+    }
 
-    nextBtn.addEventListener("click", () => {
-        activeIdx = (activeIdx + 1) % slides.length;
-        renderCoverflow();
-    });
+    function syncTimer() {
+        clearInterval(slideshowTimer);
+        const readingPhoto = lightboxModal.open || gallery.querySelector(":focus-visible");
+        if (inView && !document.hidden && !reducedMotion.matches && !readingPhoto && slides.length > 1) {
+            slideshowTimer = setInterval(() => moveBy(1), 4000);
+        }
+    }
+
+    function browseBy(step) {
+        moveBy(step);
+        syncTimer();
+    }
+
+    prevBtn.addEventListener("click", () => browseBy(-1));
+    nextBtn.addEventListener("click", () => browseBy(1));
+    gallery.addEventListener("focusin", syncTimer);
+    gallery.addEventListener("focusout", () => queueMicrotask(syncTimer));
 
     // Touch swipe support
     let touchStartX = 0;
@@ -183,14 +201,12 @@ function initGallery() {
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-            activeIdx = dx < 0
-                ? (activeIdx + 1) % slides.length
-                : (activeIdx - 1 + slides.length) % slides.length;
-            renderCoverflow();
+            browseBy(dx < 0 ? 1 : -1);
         }
     }, { passive: true });
 
     if (lightboxModal) {
+        lightboxModal.addEventListener("close", syncTimer);
         lightboxModal.addEventListener("click", (e) => {
             if (e.target === lightboxModal || e.target.id === "closeLightbox") {
                 lightboxModal.close();
@@ -200,6 +216,14 @@ function initGallery() {
 
     renderCoverflow();
     gallery.hidden = false;
+    if (slides.length > 1) {
+        new IntersectionObserver(([entry]) => {
+            inView = entry.intersectionRatio >= 0.4;
+            syncTimer();
+        }, { threshold: 0.4 }).observe(stage);
+        document.addEventListener("visibilitychange", syncTimer);
+        reducedMotion.addEventListener("change", syncTimer);
+    }
 }
 
 /* ================= GUESTBOOK (LOCAL STORAGE) ================= */
@@ -289,53 +313,155 @@ function showToast(text) {
     toast._timer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
 }
 
-/* ================= GENTLE AMBIENT MUSIC TOGGLE ================= */
+/* ================= INVITATION MUSIC ================= */
 function initMusicToggle() {
     const btn = document.getElementById("musicDiscBtn");
-    if (!btn) return;
+    const audio = document.getElementById("invitationMusic");
+    const openBtn = document.getElementById("openBtn");
+    if (!btn || !audio) return;
+    let waitingForGesture = false;
 
-    let audioCtx = null;
-    let loopTimer = null;
-    let playing = false;
+    function syncButton() {
+        const playing = !audio.paused && !audio.error;
+        const label = `${playing ? "Pause" : "Play"} ${audio.title}`;
+        btn.classList.toggle("is-playing", playing);
+        btn.setAttribute("aria-label", label);
+        btn.title = label;
+    }
 
-    const melodyNotes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
-    let step = 0;
+    audio.addEventListener("play", syncButton);
+    audio.addEventListener("pause", syncButton);
+    audio.addEventListener("error", syncButton);
+    syncButton();
 
-    function playSoftChime() {
-        if (!audioCtx || !playing) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(melodyNotes[step % melodyNotes.length], now);
-        step++;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 1.45);
+    async function playMusic(automatic) {
+        waitingForGesture = false;
+        if (audio.error) audio.load();
+        try {
+            await audio.play();
+        } catch (error) {
+            syncButton();
+            if (automatic && error.name === "NotAllowedError") {
+                waitingForGesture = true;
+            } else if (!automatic && error.name !== "AbortError") {
+                showToast("The music couldn’t play. Tap the music button to try again.");
+            }
+        }
     }
 
     btn.addEventListener("click", () => {
-        if (!playing) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            if (!audioCtx) audioCtx = new AudioCtx();
-            if (audioCtx.state === "suspended") audioCtx.resume();
-            playing = true;
-            btn.classList.add("is-playing");
-            btn.setAttribute("aria-label", "Pause music");
-            playSoftChime();
-            loopTimer = setInterval(playSoftChime, 850);
-        } else {
-            playing = false;
-            btn.classList.remove("is-playing");
-            btn.setAttribute("aria-label", "Play music");
-            clearInterval(loopTimer);
+        waitingForGesture = false;
+        if (audio.paused) playMusic(false);
+        else audio.pause();
+    });
+
+    // Keep play() in the Open gesture, on the same document as the recording.
+    openBtn.addEventListener("click", (event) => {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) playMusic(true);
+    });
+
+    function retryOnGesture(event) {
+        if (waitingForGesture && location.hash !== "#cover" && !event.target.closest("#musicDiscBtn, .back-cover-pill")) {
+            playMusic(true);
+        }
+    }
+    document.addEventListener("click", retryOnGesture);
+    document.addEventListener("keydown", retryOnGesture);
+    window.addEventListener("hashchange", (event) => {
+        if (location.hash === "#cover") {
+            waitingForGesture = false;
+            audio.pause();
+            audio.currentTime = 0;
+        } else if (new URL(event.oldURL).hash === "#cover" && audio.paused) {
+            playMusic(true);
         }
     });
+    if (location.hash !== "#cover") playMusic(true);
+}
+
+/* ================= INVITATION AUTO-SCROLL ================= */
+function initAutoScroll() {
+    const button = document.getElementById("autoScrollBtn");
+    const page = document.scrollingElement;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!button || !page) return;
+
+    const pixelsPerSecond = 32;
+    let frame = null;
+
+    function atBottom() {
+        return page.scrollTop + page.clientHeight >= page.scrollHeight - 1;
+    }
+
+    function pause() {
+        if (frame === null) return;
+        cancelAnimationFrame(frame);
+        frame = null;
+        button.textContent = "Auto-scroll";
+    }
+
+    function start(delay = 0) {
+        let lastTime = performance.now() + delay;
+        let remainder = 0;
+        button.textContent = "Pause scroll";
+
+        function advance(now) {
+            if (atBottom()) {
+                pause();
+                return;
+            }
+            if (now > lastTime) {
+                remainder += Math.min(now - lastTime, 100) * pixelsPerSecond / 1000;
+                const pixels = Math.floor(remainder);
+                if (pixels > 0) {
+                    window.scrollBy({ top: pixels, behavior: "instant" });
+                    remainder -= pixels;
+                }
+                lastTime = now;
+            }
+            frame = requestAnimationFrame(advance);
+        }
+        frame = requestAnimationFrame(advance);
+    }
+
+    button.addEventListener("click", () => {
+        if (frame !== null) {
+            pause();
+            return;
+        }
+        if (atBottom()) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        start();
+    });
+
+    function pauseForInteraction(event) {
+        if (!event.target.closest(".page-controls")) pause();
+    }
+    document.addEventListener("pointerdown", pauseForInteraction, { passive: true });
+    document.addEventListener("focusin", pauseForInteraction);
+    document.addEventListener("wheel", pause, { passive: true });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === " " && event.target.closest("button")) return;
+        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Escape"].includes(event.key)) pause();
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) pause();
+    });
+    reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) pause();
+    });
+    window.addEventListener("pagehide", pause);
+
+    button.hidden = false;
+    function startOnOpen() {
+        if (!reducedMotion.matches && !document.hidden && location.hash !== "#cover") start(1800);
+    }
+    window.addEventListener("hashchange", (event) => {
+        if (location.hash === "#cover") pause();
+        else if (new URL(event.oldURL).hash === "#cover") startOnOpen();
+    });
+    startOnOpen();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -343,4 +469,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initGallery();
     initGuestbook();
     initMusicToggle();
+    initAutoScroll();
 });

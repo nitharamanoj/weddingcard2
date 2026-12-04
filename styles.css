@@ -11,7 +11,12 @@
     box-sizing: border-box;
 }
 
-body {
+#cover:not(:target),
+#cover:target ~ #invitation {
+    display: none;
+}
+
+.cover-page {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
@@ -101,11 +106,6 @@ body {
     border: 1px solid #cfb78b;
     border-radius: 3px;
     pointer-events: none;
-}
-
-.invitation.is-leaving {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.985);
 }
 
 @keyframes appear {
@@ -455,7 +455,7 @@ body {
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-    body {
+    .cover-page {
         padding-top: max(10px, env(safe-area-inset-top));
         padding-bottom: max(10px, env(safe-area-inset-bottom));
     }

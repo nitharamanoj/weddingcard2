@@ -47,7 +47,8 @@ body {
     pointer-events: auto;
 }
 
-.back-cover-pill {
+.back-cover-pill,
+.auto-scroll-btn:not([hidden]) {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -66,9 +67,18 @@ body {
     transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.back-cover-pill:hover {
+.back-cover-pill:hover,
+.auto-scroll-btn:hover {
     transform: translateY(-1px);
     background: #ffffff;
+}
+
+.auto-scroll-btn {
+    position: fixed;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: max(1rem, env(safe-area-inset-left));
+    color: var(--plum-dark);
+    cursor: pointer;
 }
 
 /* Main paper container */
@@ -1268,6 +1278,10 @@ body {
     .parents-grid { grid-template-columns: 1fr; gap: 0.75rem; }
     .parents-divider { width: 48px; height: 1px; justify-self: center; }
     .gb-submit-btn { width: 100%; }
+}
+
+@media (max-width: 39.99rem) and (orientation: portrait) {
+    .coverflow-stage { height: clamp(13rem, 96vw, 28.75rem); }
 }
 
 @media (min-width: 40rem) {
