@@ -10,13 +10,13 @@ const WEDDING_CONFIG = {
     ],
     // Add photo file paths here to show the gallery.
     galleryPhotos: [
-        { src: "images/wall.png", alt: "Binju and Betty’s wedding stationery arranged with flowers, rings, and shoes" },
-        { src: "images/bible.png", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
-        { src: "images/ivory-lace.png", alt: "The bride and groom rest their ringed hands on an open Bible, framed by her ivory lace sleeve." },
+        { src: "images/wall.png", preview: "images/wall-preview.webp", alt: "Binju and Betty’s wedding stationery arranged with flowers, rings, and shoes" },
+        { src: "images/bible.png", preview: "images/bible-preview.webp", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
+        { src: "images/ivory-lace.png", preview: "images/ivory-lace-preview.webp", alt: "The bride and groom rest their ringed hands on an open Bible, framed by her ivory lace sleeve." },
         { src: "images/im6.jpg", alt: "The couple toast with champagne flutes decorated with white roses." },
-        { src: "images/sweet.png", alt: "Gold-wrapped chocolates on wedding favor cards that read ‘Love is Sweet’, ‘Binju & Betty’ and ‘11 January 2027’." },
+        { src: "images/sweet.png", preview: "images/sweet-preview.webp", alt: "Gold-wrapped chocolates on wedding favor cards that read ‘Love is Sweet’, ‘Binju & Betty’ and ‘11 January 2027’." },
         { src: "images/im8.jpg", alt: "Two wooden chairs tied with white roses and ribbons face the church altar." },
-        { src: "Romantic Garden Wedding Walk.png", alt: "The bride and groom walk hand in hand along a sunlit garden path lined with white flowers." }
+        { src: "Romantic Garden Wedding Walk.png", preview: "images/garden-walk-preview.webp", alt: "The bride and groom walk hand in hand along a sunlit garden path lined with white flowers." }
     ]
 };
 
@@ -113,7 +113,9 @@ function initGallery() {
             picture.appendChild(source);
         }
         picture.appendChild(img);
-        img.src = photo.src;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.src = photo.preview || photo.src;
         img.alt = photo.alt;
         if (photo.filter) img.style.filter = photo.filter;
         if (photo.position) img.style.objectPosition = photo.position;
@@ -121,7 +123,7 @@ function initGallery() {
 
         el.addEventListener("click", () => {
             if (idx === activeIdx) {
-                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.src = photo.preview ? photo.src : (img.currentSrc || img.src);
                 lightboxImg.alt = photo.alt;
                 lightboxImg.style.filter = photo.filter || "";
                 lightboxModal.showModal();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Binju &amp; Betty — Wedding Invitation</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,17 @@
 
 <body>
 
-<a href="index.html" class="back-cover-pill">&larr; Cover</a>
+<div class="page-controls">
+    <a href="index.html" class="back-cover-pill">&larr; Cover</a>
+    <button type="button" id="musicDiscBtn" class="music-disc-btn" aria-label="Play music" title="Toggle music">
+        <span class="music-bars" aria-hidden="true">
+            <span class="music-bar"></span>
+            <span class="music-bar"></span>
+            <span class="music-bar"></span>
+            <span class="music-bar"></span>
+        </span>
+    </button>
+</div>
 
 <div class="page-shell">
     <div class="paper-texture" aria-hidden="true"></div>
@@ -34,7 +44,7 @@
             <!-- Tucked Couple Photo -->
             <div class="envelope-photo-wrap">
                 <div class="envelope-photo-card">
-                    <img src="Romantic Garden Wedding Walk.png" alt="The bride and groom walk hand in hand along a sunlit garden path lined with white flowers.">
+                    <img src="images/garden-walk-preview.webp" width="640" height="1136" alt="The bride and groom walk hand in hand along a sunlit garden path lined with white flowers.">
                 </div>
             </div>
 
@@ -119,21 +129,19 @@
         <h2 class="section-heading">Photo Gallery</h2>
 
         <div class="coverflow-wrapper">
+            <div id="coverflowStage" class="coverflow-stage"></div>
             <button type="button" id="galleryPrev" class="coverflow-nav coverflow-nav--prev" aria-label="Previous photo">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
                 </svg>
             </button>
+            <p id="galleryCounter" class="gallery-counter" aria-live="polite"></p>
             <button type="button" id="galleryNext" class="coverflow-nav coverflow-nav--next" aria-label="Next photo">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
                 </svg>
             </button>
-
-            <div id="coverflowStage" class="coverflow-stage"></div>
         </div>
-
-        <p id="galleryCounter" class="gallery-counter"></p>
     </section>
 
     <!-- ================= 4. RECEPTION INFO + CALENDAR ================= -->
@@ -233,6 +241,8 @@
             <img
                 class="venue-photo"
                 src="images/st-george-church-aerial.jpg"
+                srcset="images/st-george-church-aerial-720.webp 720w, images/st-george-church-aerial.jpg 1586w"
+                sizes="(max-width: 610px) calc(100vw - 2rem), 560px"
                 alt="Aerial view of St. George Malankara Catholic Pilgrim Church in Chandanappally"
                 width="1586"
                 height="992"
@@ -278,16 +288,6 @@
 
     <img src="images/flowerbottom-decoration.webp" alt="" class="bottom-floral-wreath" aria-hidden="true">
 </div>
-
-<!-- Floating Music Disc Toggle -->
-<button type="button" id="musicDiscBtn" class="music-disc-btn" aria-label="Play music" title="Toggle music">
-    <span class="music-bars" aria-hidden="true">
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-    </span>
-</button>
 
 <!-- Photo Lightbox Modal -->
 <dialog id="lightboxModal" class="modal-backdrop" aria-label="Photo preview">
