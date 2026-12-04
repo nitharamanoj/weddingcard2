@@ -295,7 +295,8 @@ body {
 .purple-card-section {
     position: relative;
     z-index: 10;
-    width: min(calc(100% - 2 * var(--gutter)), 32.5rem);
+    width: clamp(15.5rem, 70%, 32.5rem);
+    max-width: calc(100% - 2 * var(--gutter));
     margin: 0 auto;
     isolation: isolate;
 }
@@ -1232,32 +1233,22 @@ body {
         top: 49.5%;
     }
 
-    .purple-card-section {
-        --flower-width: clamp(100px, 32vw, 144px);
-    }
-
     .card-floral-side {
-        top: 0;
-        width: var(--flower-width);
-        transform: translateY(-40%);
+        width: clamp(7.5rem, 46vw, 18rem);
     }
 
     .card-floral-ceremony {
-        left: auto;
-        right: 0;
+        left: calc(100% - 0.625rem);
+        top: 54%;
     }
 
     .card-floral-reception {
-        left: 0;
-        right: auto;
+        right: calc(100% - 0.625rem);
+        top: 22%;
     }
 
     .card-floral-reception img {
         transform: none;
-    }
-
-    .purple-card {
-        padding-top: calc(var(--flower-width) * 0.5 + 16px);
     }
 
     .page-footer {
@@ -1266,6 +1257,14 @@ body {
 }
 
 @media (max-width: 32rem) {
+    .purple-card { padding: 1.5rem 0.875rem; }
+    .purple-card-inner { gap: 1rem; }
+    .announcement-text, .event-subtitle {
+        font-size: 1.125rem;
+        line-height: 1.35;
+        text-wrap: balance;
+    }
+    .announcement-text br { display: none; }
     .parents-grid { grid-template-columns: 1fr; gap: 0.75rem; }
     .parents-divider { width: 48px; height: 1px; justify-self: center; }
     .gb-submit-btn { width: 100%; }
