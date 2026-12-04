@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binju &amp; Betty — Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Ms+Madi&family=Playfair+Display:wght@500;600&family=The+Nautigal:wght@400;700&family=Viaoda+Libre&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="invitation.css">
+</head>
+
+<body>
+
+<a href="index.html" class="back-cover-pill">&larr; Cover</a>
+
+<div class="page-shell">
+    <div class="paper-texture" aria-hidden="true"></div>
+
+    <!-- ================= 1. HERO & ENVELOPE SECTION ================= -->
+    <header class="hero">
+        <img src="images/flower-decoration.webp" alt="" class="hero-bg-floral" aria-hidden="true">
+        <img src="images/house-background.webp" alt="" class="hero-manor-bg" aria-hidden="true">
+        <img src="images/flower1-decoration.webp" alt="" class="hero-corner-left" aria-hidden="true">
+        <img src="images/flower-decoration.webp" alt="" class="hero-corner-right" aria-hidden="true">
+
+        <p class="save-the-date">Our Wedding Day</p>
+
+        <div class="envelope-stage">
+            <!-- Envelope Back -->
+            <img src="images/envelope-background.webp" alt="" class="envelope-back-img" aria-hidden="true">
+
+            <!-- Tucked Couple Photo -->
+            <div class="envelope-photo-wrap">
+                <div class="envelope-photo-card">
+                    <img src="Romantic Garden Wedding Walk.png" alt="The bride and groom walk hand in hand along a sunlit garden path lined with white flowers.">
+                </div>
+            </div>
+
+            <!-- Tucked Lavender Bouquet -->
+            <div class="envelope-sprig" aria-hidden="true">
+                <img src="images/flower3-decoration.webp" alt="">
+            </div>
+
+            <!-- Envelope Front Cover with Wax Seal -->
+            <img src="images/envelope-cover.webp" alt="" class="envelope-cover-img" aria-hidden="true">
+        </div>
+
+        <div class="hero-names">
+            <p>Binju</p>
+            <span class="hero-amp-bg" aria-hidden="true">&amp;</span>
+            <p>Betty</p>
+        </div>
+    </header>
+
+    <!-- ================= 2. CEREMONY INFO CARD ================= -->
+    <section class="purple-card-section purple-card-section--ceremony" aria-label="Ceremony Information">
+        <div class="card-floral-side card-floral-ceremony" aria-hidden="true">
+            <div class="card-floral-float">
+                <img src="images/flower4-decoration.webp" alt="">
+            </div>
+        </div>
+
+        <div class="purple-card">
+            <img src="images/paper.webp" alt="" class="card-paper-overlay" aria-hidden="true">
+            <div class="purple-card-inner">
+                <h2 class="card-title-upper">Ceremony Info</h2>
+
+                <!-- Replace with parents' names if desired -->
+                <div class="parents-grid">
+                    <div class="parents-col">
+                        <span class="parents-prefix">Parents of the Groom</span>
+                        <span class="parents-name">Mr. Benni D &amp; Mrs. Jolly Benni</span>
+                        <span class="parents-prefix">Chandanappally P.O.</span>
+                    </div>
+                    <div class="parents-divider" aria-hidden="true"></div>
+                    <div class="parents-col">
+                        <span class="parents-prefix">Parents of the Bride</span>
+                        <span class="parents-name">(Late) Joseph Thomas &amp; Mrs. Sherly Joseph</span>
+                        <span class="parents-prefix">Kudomann P.C.</span>
+                    </div>
+                </div>
+
+                <p class="announcement-text">
+                    With great joy we invite you<br>
+                    to share this special day with us
+                </p>
+
+                <div class="card-couple-names">
+                    <h3>Binju J. Benny</h3>
+                    <span class="card-couple-amp">&amp;</span>
+                    <h3>Betty Joseph</h3>
+                </div>
+
+                <div class="event-block">
+                    <p class="event-subtitle">WEDDING CEREMONY&#10;St. George Malankara Catholic Pilgrim Church, Chandanappally</p>
+                    <div class="event-time-day">
+                        <span>AT 11:00 AM</span>
+                        <span>MONDAY</span>
+                    </div>
+                    <div class="date-lockup">
+                        <span class="date-day-num">11</span>
+                        <div class="date-vbar" aria-hidden="true"></div>
+                        <div class="date-month-year">
+                            <span>January</span>
+                            <span>2027</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. PHOTO GALLERY ================= -->
+    <section id="photoGallery" class="gallery-section" aria-label="Photo Gallery" hidden>
+        <img src="images/flower3-decoration.webp" alt="" class="gallery-bg-floral" aria-hidden="true">
+        <h2 class="section-heading">Photo Gallery</h2>
+
+        <div class="coverflow-wrapper">
+            <button type="button" id="galleryPrev" class="coverflow-nav coverflow-nav--prev" aria-label="Previous photo">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                </svg>
+            </button>
+            <button type="button" id="galleryNext" class="coverflow-nav coverflow-nav--next" aria-label="Next photo">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                </svg>
+            </button>
+
+            <div id="coverflowStage" class="coverflow-stage"></div>
+        </div>
+
+        <p id="galleryCounter" class="gallery-counter"></p>
+    </section>
+
+    <!-- ================= 4. RECEPTION INFO + CALENDAR ================= -->
+    <section class="purple-card-section" aria-label="Reception Information">
+        <div class="card-floral-side card-floral-reception" aria-hidden="true">
+            <div class="card-floral-float card-floral-float--slow">
+                <img src="images/flower3-decoration.webp" alt="">
+            </div>
+        </div>
+
+        <div class="purple-card">
+            <img src="images/paper.webp" alt="" class="card-paper-overlay" aria-hidden="true">
+            <div class="purple-card-inner">
+                <h2 class="card-title-upper">Reception Info</h2>
+
+                <div class="event-block">
+                    <p class="event-subtitle event-subtitle--strong">Reception: St. George Arcade, Chandanappally</p>
+                    <div class="event-time-day">
+                        <span>AFTER CEREMONY</span>
+                        <span>MONDAY</span>
+                    </div>
+                    <div class="date-lockup">
+                        <span class="date-day-num">11</span>
+                        <div class="date-vbar" aria-hidden="true"></div>
+                        <div class="date-month-year">
+                            <span>January</span>
+                            <span>2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="times-pair">
+                    <div class="times-pair-item">
+                        <span class="times-pair-label">Ceremony</span>
+                        <span class="times-pair-val">11:00 AM</span>
+                    </div>
+                    <div class="times-pair-item">
+                        <span class="times-pair-label">Reception</span>
+                        <span class="times-pair-val">After ceremony</span>
+                    </div>
+                </div>
+
+                <div class="calendar-card">
+                    <div id="calendarMonthTitle" class="calendar-header">January 2027</div>
+                    <div class="calendar-weekdays">
+                        <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                    </div>
+                    <div id="calendarDaysGrid" class="calendar-days"></div>
+                </div>
+
+                <a
+                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=Binju%20J.%20Benny%20%26%20Betty%20Joseph%27s%20Wedding&dates=20270111T053000Z/20270111T083000Z&location=St.%20George%20Malankara%20Catholic%20Pilgrim%20Church%2C%20Chandanappally&details=Wedding%20ceremony%20at%2011%3A00%20AM.%20Reception%20at%20St.%20George%20Arcade%2C%20Chandanappally."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="add-cal-link"
+                >
+                    Add to Calendar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="countdown-section" aria-labelledby="countdownTitle">
+        <span class="countdown-sparkles" aria-hidden="true">✦</span>
+        <p class="countdown-caption">Countdown to our day</p>
+        <h2 id="countdownTitle" class="countdown-title">Every Moment Closer</h2>
+        <div class="countdown-divider" aria-hidden="true"><span></span></div>
+
+        <div id="countdownDisplay" class="countdown-timer" role="timer" aria-labelledby="countdownTitle">
+            <div class="countdown-unit">
+                <span id="countdownDays" class="countdown-value">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+                <span id="countdownHours" class="countdown-value">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-unit">
+                <span id="countdownMinutes" class="countdown-value">00</span>
+                <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-unit">
+                <span id="countdownSeconds" class="countdown-value">00</span>
+                <span class="countdown-label">Secs</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. VENUE PHOTO ================= -->
+    <div class="venue-section-bg-wrap">
+        <img src="images/house-background.webp" alt="" class="venue-manor-bg" aria-hidden="true">
+
+        <section class="venue-wrapper" aria-label="Wedding Reception Venue">
+            <h3 class="section-heading">Wedding Venues</h3>
+            <p class="venue-address">Ceremony: St. George Malankara Catholic Pilgrim Church&#10;Reception: St. George Arcade, Chandanappally</p>
+
+            <img
+                class="venue-photo"
+                src="images/st-george-church-aerial.jpg"
+                alt="Aerial view of St. George Malankara Catholic Pilgrim Church in Chandanappally"
+                width="1586"
+                height="992"
+                loading="lazy"
+            >
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=St.+George+Malankara+Catholic+Pilgrim+Church%2C+Chandanappally"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="directions-link"
+            >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                <span>Get directions</span>
+            </a>
+        </section>
+    </div>
+
+    <!-- ================= 6. GUESTBOOK ================= -->
+    <section class="guestbook-section" aria-label="Guestbook">
+        <div class="guestbook-card">
+            <h2 class="section-heading" style="text-align: center;">Guestbook</h2>
+
+            <form id="guestbookForm" class="guestbook-form">
+                <input id="gbName" type="text" class="gb-input" placeholder="Enter your name*" maxlength="120" required>
+                <textarea id="gbWish" class="gb-textarea" placeholder="Enter your wishes*" maxlength="600" required></textarea>
+                <div class="gb-form-footer">
+                    <button type="submit" class="gb-submit-btn">SEND WISHES</button>
+                </div>
+            </form>
+
+            <div id="wishesList" class="wishes-list"></div>
+        </div>
+    </section>
+
+    <!-- ================= 7. FOOTER ================= -->
+    <footer class="page-footer">
+        <p class="footer-quote">Your presence would be the greatest gift we could receive!</p>
+        <p class="footer-monogram">&#9825; Binju &amp; Betty</p>
+    </footer>
+
+    <img src="images/flowerbottom-decoration.webp" alt="" class="bottom-floral-wreath" aria-hidden="true">
+</div>
+
+<!-- Floating Music Disc Toggle -->
+<button type="button" id="musicDiscBtn" class="music-disc-btn" aria-label="Play music" title="Toggle music">
+    <span class="music-bars" aria-hidden="true">
+        <span class="music-bar"></span>
+        <span class="music-bar"></span>
+        <span class="music-bar"></span>
+        <span class="music-bar"></span>
+    </span>
+</button>
+
+<!-- Photo Lightbox Modal -->
+<dialog id="lightboxModal" class="modal-backdrop" aria-label="Photo preview">
+    <button type="button" id="closeLightbox" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" alt="Wedding gallery preview">
+</dialog>
+
+<div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+<script src="invitation.js"></script>
+</body>
+</html>
