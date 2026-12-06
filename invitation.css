@@ -1,9 +1,10 @@
 :root {
-    --plum: #746687;
-    --orchid-paper: #81547b;
-    --plum-dark: #584c6b;
-    --plum-soft: rgba(116, 102, 135, 0.14);
-    --lavender-wash: #f1edf5;
+    --plum-rgb: 129 84 123;
+    --plum: rgb(var(--plum-rgb));
+    --orchid-paper: var(--plum);
+    --plum-dark: #5b3956;
+    --plum-soft: rgb(var(--plum-rgb) / 14%);
+    --orchid-wash: #f4edf3;
     --backdrop: #c6bdcf;
     --gold-ink: #885906;
     --gold-button: linear-gradient(145deg, #ffe899, #ffd477 58%, #dda335);
@@ -91,8 +92,8 @@ body {
     max-width: 900px;
     margin: 0 auto;
     background-color: var(--paper);
-    border-left: 1px solid rgba(120, 105, 160, 0.14);
-    border-right: 1px solid rgba(120, 105, 160, 0.14);
+    border-left: 1px solid var(--plum-soft);
+    border-right: 1px solid var(--plum-soft);
     overflow: hidden;
     isolation: isolate;
     animation: pageEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -738,7 +739,7 @@ body {
     font-size: 26px;
     color: var(--plum);
     padding: 4px 0 8px;
-    border-bottom: 1px solid rgba(120, 105, 160, 0.27);
+    border-bottom: 1px solid rgb(var(--plum-rgb) / 27%);
 }
 
 .calendar-weekdays {
@@ -817,7 +818,7 @@ body {
     padding: 14px clamp(12px, 4vw, 20px) 18px;
     border: 1px solid var(--plum-soft);
     border-radius: 13px;
-    background: var(--lavender-wash);
+    background: var(--orchid-wash);
     color: var(--plum-dark);
     text-align: center;
 }
@@ -841,7 +842,7 @@ body {
 .countdown-sparkles::before {
     top: 0;
     left: 0;
-    color: #9383ba;
+    color: #b084a9;
     font-size: 10px;
 }
 
@@ -962,7 +963,7 @@ body {
     width: 100%;
     max-width: 560px;
     height: auto;
-    border: 2px solid rgba(120, 105, 160, 0.22);
+    border: 2px solid rgb(var(--plum-rgb) / 22%);
     border-radius: 15px;
     display: block;
 }
@@ -980,7 +981,7 @@ body {
     border: 1px solid var(--plum);
     border-radius: 12px;
     background: var(--plum);
-    box-shadow: 0 6px 16px rgba(120, 105, 160, 0.35);
+    box-shadow: 0 6px 16px rgb(var(--plum-rgb) / 35%);
     transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -988,7 +989,7 @@ body {
     color: #ffffff;
     background: var(--plum-dark);
     border-color: var(--plum-dark);
-    box-shadow: 0 7px 18px rgba(120, 105, 160, 0.42);
+    box-shadow: 0 7px 18px rgb(var(--plum-rgb) / 42%);
     transform: translateY(-1px);
 }
 
@@ -1034,7 +1035,7 @@ body {
 
 .gb-input::placeholder,
 .gb-textarea::placeholder {
-    color: rgba(120, 105, 160, 0.55);
+    color: #82667e;
 }
 
 .gb-textarea {
@@ -1082,7 +1083,7 @@ body {
 
 .wish-item {
     overflow-wrap: anywhere;
-    border: 1px solid rgba(120, 105, 160, 0.33);
+    border: 1px solid rgb(var(--plum-rgb) / 33%);
     border-radius: 8px;
     padding: 14px 16px;
     background: rgba(255, 255, 255, 0.65);
