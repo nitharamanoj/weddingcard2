@@ -10,7 +10,7 @@ const WEDDING_CONFIG = {
     ],
     // Add photo file paths here to show the gallery.
     galleryPhotos: [
-        { src: "images/wall.png", preview: "images/wall-preview.webp", alt: "Binju and Betty’s wedding stationery arranged with flowers, rings, and shoes" },
+        { src: "images/wedding-flat-lay-with-rosary.png", preview: "images/wedding-flat-lay-with-rosary-preview.jpg", alt: "A rosary lies beside Betty and Binju’s wedding program and invitation, surrounded by white roses, gold rings, and a lit candle." },
         { src: "images/bible.png", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
         { src: "images/ivory-lace.png", preview: "images/ivory-lace-preview.webp", alt: "The bride and groom rest their ringed hands on an open Bible, framed by her ivory lace sleeve." },
         { src: "images/im6.jpg", alt: "The couple toast with champagne flutes decorated with white roses." },
