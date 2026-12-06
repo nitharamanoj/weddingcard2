@@ -11,7 +11,7 @@ const WEDDING_CONFIG = {
     // Add photo file paths here to show the gallery.
     galleryPhotos: [
         { src: "images/wedding-flat-lay-with-rosary.png", preview: "images/wedding-flat-lay-with-rosary-preview.jpg", alt: "A rosary lies beside Betty and Binju’s wedding program and invitation, surrounded by white roses, gold rings, and a lit candle." },
-        { src: "images/bible.png", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
+        { src: "images/bible.png", preview: "images/bible-preview.webp", alt: "Wedding rings on an open Bible with Matthew 19:6 highlighted and white roses nearby" },
         { src: "images/ivory-lace.png", preview: "images/ivory-lace-preview.webp", alt: "The bride and groom rest their ringed hands on an open Bible, framed by her ivory lace sleeve." },
         { src: "images/im6.jpg", alt: "The couple toast with champagne flutes decorated with white roses." },
         { src: "images/sweet.png", preview: "images/sweet-preview.webp", alt: "Gold-wrapped chocolates on wedding favor cards that read ‘Love is Sweet’, ‘Binju & Betty’ and ‘11 January 2027’." },
@@ -116,13 +116,21 @@ function initGallery() {
             picture.appendChild(source);
         }
         picture.appendChild(img);
-        img.loading = "lazy";
         img.decoding = "async";
         img.src = photo.preview || photo.src;
         img.alt = photo.alt;
         if (photo.filter) img.style.filter = photo.filter;
         if (photo.position) img.style.objectPosition = photo.position;
         el.appendChild(picture);
+
+        if (photo.preview) {
+            const fullPhoto = document.createElement("link");
+            fullPhoto.rel = "preload";
+            fullPhoto.as = "image";
+            fullPhoto.fetchPriority = "low";
+            fullPhoto.href = photo.src;
+            document.head.appendChild(fullPhoto);
+        }
 
         el.addEventListener("click", () => {
             if (idx === activeIdx) {
@@ -320,6 +328,26 @@ function initMusicToggle() {
     const openBtn = document.getElementById("openBtn");
     if (!btn || !audio) return;
     let waitingForGesture = false;
+    const songUrl = audio.src;
+    let download = null;
+
+    // A phone can defer native audio preloading until a tap. Buffer the song
+    // on the cover, keeping the original URL available for an early Open.
+    async function bufferOnCover() {
+        const controller = new AbortController();
+        download = controller;
+        try {
+            const response = await fetch(songUrl, { signal: controller.signal });
+            if (!response.ok) throw new Error("Song download failed");
+            const song = await response.blob();
+            if (!controller.signal.aborted) audio.src = URL.createObjectURL(song);
+        } catch {
+            // The player can still stream the original URL.
+        } finally {
+            download = null;
+            audio.preload = "auto";
+        }
+    }
 
     function syncButton() {
         const playing = !audio.paused && !audio.error;
@@ -336,7 +364,11 @@ function initMusicToggle() {
 
     async function playMusic(automatic) {
         waitingForGesture = false;
-        if (audio.error) audio.load();
+        download?.abort();
+        if (audio.error) {
+            audio.src = songUrl;
+            audio.load();
+        }
         try {
             await audio.play();
         } catch (error) {
@@ -376,7 +408,12 @@ function initMusicToggle() {
             playMusic(true);
         }
     });
-    if (location.hash !== "#cover") playMusic(true);
+    if (location.hash === "#cover" && window.fetch && window.AbortController && URL.createObjectURL) {
+        bufferOnCover();
+    } else {
+        audio.preload = "auto";
+        if (location.hash !== "#cover") playMusic(true);
+    }
 }
 
 /* ================= INVITATION AUTO-SCROLL ================= */
@@ -465,9 +502,16 @@ function initAutoScroll() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    initMusicToggle();
+    // The invitation is hidden on the cover, so its text does not trigger font loads yet.
+    if (location.hash === "#cover" && document.fonts) {
+        const fonts = new Set(Array.from(document.fonts, face =>
+            `${face.style} ${face.weight.split(" ")[0]} 1em ${face.family}`
+        ));
+        for (const font of fonts) document.fonts.load(font, "Betty & Binju").catch(() => {});
+    }
     initCountdownAndCalendar();
     initGallery();
     initGuestbook();
-    initMusicToggle();
     initAutoScroll();
 });
