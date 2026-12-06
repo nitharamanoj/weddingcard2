@@ -1,10 +1,15 @@
 :root {
-    --plum: #7869a0;
-    --plum-dark: #5e4f86;
-    --plum-soft: rgba(120, 105, 160, 0.14);
+    --plum: #746687;
+    --orchid-paper: #81547b;
+    --plum-dark: #584c6b;
+    --plum-soft: rgba(116, 102, 135, 0.14);
+    --lavender-wash: #f1edf5;
+    --backdrop: #c6bdcf;
+    --gold-ink: #885906;
+    --gold-button: linear-gradient(145deg, #ffe899, #ffd477 58%, #dda335);
     --sage: #787a6c;
     --taupe: #9e9d8c;
-    --paper: #ffffff;
+    --paper: #fbf9fc;
     --gutter: clamp(0.875rem, 4vw, 2rem);
     --controls-space: calc(4.5rem + env(safe-area-inset-top));
 }
@@ -21,7 +26,7 @@ html {
 
 body {
     min-height: 100vh;
-    background: #f5f3f8;
+    background: var(--backdrop);
     color: #ffffff;
     font-family: 'Lora', 'Cormorant Garamond', Georgia, serif;
     position: relative;
@@ -55,10 +60,9 @@ body {
     gap: 6px;
     padding: 8px 16px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(120, 105, 160, 0.28);
-    color: var(--plum);
+    background: var(--gold-button);
+    border: 1px solid #c08a30;
+    color: #694004;
     text-decoration: none;
     font-family: 'Cormorant Garamond', serif;
     font-size: 15px;
@@ -70,14 +74,13 @@ body {
 .back-cover-pill:hover,
 .auto-scroll-btn:hover {
     transform: translateY(-1px);
-    background: #ffffff;
+    filter: brightness(1.05);
 }
 
 .auto-scroll-btn {
     position: fixed;
     bottom: max(1rem, env(safe-area-inset-bottom));
     left: max(1rem, env(safe-area-inset-left));
-    color: var(--plum-dark);
     cursor: pointer;
 }
 
@@ -87,7 +90,7 @@ body {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
-    background-color: #ffffff;
+    background-color: var(--paper);
     border-left: 1px solid rgba(120, 105, 160, 0.14);
     border-right: 1px solid rgba(120, 105, 160, 0.14);
     overflow: hidden;
@@ -138,6 +141,22 @@ body {
     padding: var(--controls-space) var(--gutter) clamp(3rem, 8vw, 4.6875rem);
     text-align: center;
     overflow-x: clip;
+    background: transparent;
+}
+
+.hero-bg-floral,
+.hero-corner-left,
+.hero-corner-right,
+.envelope-sprig img,
+.card-floral-side img,
+.gallery-bg-floral,
+.bottom-floral-wreath {
+    filter: url("#orchid-petals");
+}
+
+.envelope-back-img,
+.envelope-cover-img {
+    filter: url("#envelope-paper");
 }
 
 .hero-bg-floral {
@@ -158,6 +177,7 @@ body {
     width: 128.1%;
     max-width: none;
     opacity: 0.2;
+    mix-blend-mode: multiply;
     pointer-events: none;
     z-index: -1;
 }
@@ -193,7 +213,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--sage);
+    color: var(--plum-dark);
 }
 
 /* Envelope & Polaroid Photo Composition */
@@ -285,7 +305,7 @@ body {
     font-size: clamp(36px, 8vw, 56px);
     line-height: 1;
     text-transform: uppercase;
-    color: var(--plum);
+    color: var(--gold-ink);
     letter-spacing: 0.04em;
 }
 
@@ -297,11 +317,11 @@ body {
     font-family: 'The Nautigal', cursive;
     font-size: clamp(100px, 18vw, 124px);
     line-height: 1;
-    color: rgba(120, 105, 160, 0.15);
+    color: rgba(136, 89, 6, 0.18);
     pointer-events: none;
 }
 
-/* ================= PURPLE CARDS (CEREMONY / RECEPTION) ================= */
+/* ================= RECEPTION CARD ================= */
 .purple-card-section {
     position: relative;
     z-index: 10;
@@ -309,10 +329,6 @@ body {
     max-width: calc(100% - 2 * var(--gutter));
     margin: 0 auto;
     isolation: isolate;
-}
-
-.purple-card-section--ceremony .purple-card {
-    padding-bottom: clamp(2rem, 7vw, 3.875rem);
 }
 
 .card-floral-side {
@@ -327,12 +343,6 @@ body {
 
 .card-floral-float--slow {
     animation: mpFloat 6s ease-in-out 0.3s infinite;
-}
-
-.card-floral-ceremony {
-    left: calc(100% - 1.5rem);
-    top: 30%;
-    width: 95%;
 }
 
 .card-floral-reception {
@@ -354,8 +364,8 @@ body {
 .purple-card {
     position: relative;
     border-radius: 13px;
-    border: 1px solid var(--plum);
-    background-color: var(--plum);
+    border: 1px solid var(--orchid-paper);
+    background-color: var(--orchid-paper);
     color: #ffffff;
     padding: 2.125rem clamp(1rem, 4vw, 1.5rem) 2.375rem;
     text-align: center;
@@ -392,67 +402,101 @@ body {
     text-transform: uppercase;
 }
 
-/* Parents grid */
-.parents-grid {
+/* ================= CEREMONY CARD (EARLIER STYLE) ================= */
+.ceremony-section-earlier {
+    margin-bottom: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.card-floral-ceremony {
+    left: 85%;
+    top: 30%;
+    width: 95%;
+}
+
+.purple-card--ceremony {
+    border-radius: 13px;
+    padding: 34px 24px 38px;
+    box-shadow: 4px 4px 2px rgba(0, 0, 0, 0.25);
+}
+
+.purple-card--ceremony .parents-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 14px;
     width: 100%;
-    max-width: 410px;
+    max-width: 440px;
+    margin-top: 0;
     font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-size: 14px;
+    line-height: 1.35;
 }
 
-.parents-col {
+.purple-card--ceremony .parents-col {
     display: flex;
     flex-direction: column;
     gap: 3px;
 }
 
-.parents-prefix {
-    font-size: 0.875rem;
-    color: #f5f0fb;
+.purple-card--ceremony .parents-prefix {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
     font-family: 'Viaoda Libre', serif;
 }
 
-.parents-name {
-    font-size: 1rem;
-    line-height: 1.35;
+.purple-card--ceremony .parents-name {
+    font-size: 13px;
     font-weight: 600;
     color: #ffffff;
 }
 
-.parents-divider {
+.purple-card--ceremony .parents-divider {
     width: 1px;
     height: 50px;
     background: rgba(255, 255, 255, 0.45);
 }
 
-.announcement-text {
+.purple-card--ceremony .announcement-text {
+    margin-top: 0;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 20px;
     line-height: 1.45;
+    letter-spacing: 0;
     max-width: 440px;
 }
 
-.card-couple-names {
+.purple-card--ceremony .card-couple-names {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    margin-block: 0;
 }
 
-.card-couple-names h3 {
+.purple-card--ceremony .card-couple-names h3 {
     font-family: 'Viaoda Libre', 'Cormorant Garamond', serif;
-    font-size: clamp(1.75rem, 1.4rem + 2vw, 2.1875rem);
+    font-size: clamp(28px, 6vw, 35px);
     font-weight: 400;
     line-height: 1.25;
 }
 
-.card-couple-amp {
+.purple-card--ceremony .card-couple-amp {
     font-family: 'Ms Madi', cursive;
+    font-style: normal;
     font-size: 35px;
     line-height: 1;
+}
+
+.purple-card--ceremony .event-block {
+    gap: 16px;
+}
+
+.purple-card--ceremony .event-subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: pre-line;
 }
 
 /* Date Lockup */
@@ -681,7 +725,7 @@ body {
 
 /* White Calendar Card inside Purple Reception Card */
 .calendar-card {
-    background: #ffffff;
+    background: var(--paper);
     color: var(--plum);
     border-radius: 10px;
     padding: 0.5rem clamp(0.5rem, 3vw, 1.25rem) 1.25rem;
@@ -773,7 +817,7 @@ body {
     padding: 14px clamp(12px, 4vw, 20px) 18px;
     border: 1px solid var(--plum-soft);
     border-radius: 13px;
-    background: #f5f3f8;
+    background: var(--lavender-wash);
     color: var(--plum-dark);
     text-align: center;
 }
@@ -962,7 +1006,7 @@ body {
 }
 
 .guestbook-card {
-    background: #ffffff;
+    background: var(--paper);
     border-radius: 10px;
     border: 1.2px solid #ffffff;
     box-shadow: 4px 4px 2px rgba(0, 0, 0, 0.25);
@@ -1111,7 +1155,7 @@ body {
     height: 48px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.3);
-    background: linear-gradient(135deg, #9383ba, var(--plum));
+    background: var(--plum);
     color: #ffffff;
     cursor: pointer;
     display: flex;
@@ -1247,11 +1291,6 @@ body {
         width: clamp(7.5rem, 46vw, 18rem);
     }
 
-    .card-floral-ceremony {
-        left: calc(100% - 0.625rem);
-        top: 54%;
-    }
-
     .card-floral-reception {
         right: calc(100% - 0.625rem);
         top: 22%;
@@ -1269,14 +1308,11 @@ body {
 @media (max-width: 32rem) {
     .purple-card { padding: 1.5rem 0.875rem; }
     .purple-card-inner { gap: 1rem; }
-    .announcement-text, .event-subtitle {
+    .event-subtitle {
         font-size: 1.125rem;
         line-height: 1.35;
         text-wrap: balance;
     }
-    .announcement-text br { display: none; }
-    .parents-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-    .parents-divider { width: 48px; height: 1px; justify-self: center; }
     .gb-submit-btn { width: 100%; }
 }
 
